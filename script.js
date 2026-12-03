@@ -1,17 +1,17 @@
-// --- 5. HAFTA: FİLMLER SAYFASI TÜR FİLTRELEME (DOM İŞLEMLERİ) ---
+
 const turSecimi = document.getElementById("tur-secimi");
 const filmFiltreleBtn = document.getElementById("film-filtrele-btn");
 const filmKartlari = document.querySelectorAll(".film-karti");
 
-// Eğer kullanıcı filmler.html sayfasındaysa (yani bu buton sayfada varsa) çalıştır:
+
 if (filmFiltreleBtn) {
     filmFiltreleBtn.addEventListener("click", function () {
-        const secilenTur = turSecimi.value; // Seçilen değeri al (korku, romantik, aksiyon veya boş)
+        const secilenTur = turSecimi.value; 
 
         filmKartlari.forEach(function (kart) {
-            const kartTuru = kart.getAttribute("data-tur"); // Kartın üzerindeki data-tur değerini oku
+            const kartTuru = kart.getAttribute("data-tur"); 
 
-            // "Tüm Türler" (boş) seçildiyse veya kartın türü seçilen türe eşitse göster, değilse gizle
+           
             if (secilenTur === "" || kartTuru === secilenTur) {
                 kart.style.display = "block";
             } else {
@@ -21,7 +21,7 @@ if (filmFiltreleBtn) {
     });
 }
 
-// --- 5. HAFTA: SİNEMALAR SAYFASI KONUM VE FİLM FİLTRELEME (DOM İŞLEMLERİ) ---
+
 const ilSecimi = document.getElementById("il-secimi");
 const ilceSecimi = document.getElementById("ilce-secimi");
 const sinemaFilmSecimi = document.getElementById("film-secimi");
@@ -41,7 +41,7 @@ if (sinemaFiltreleBtn) {
             const kartIlce = kart.getAttribute("data-ilce");
             const kartFilm = kart.getAttribute("data-film");
 
-            // Seçilen kriter boşsa (Tümü) veya kartın bilgisiyle eşleşiyorsa true döner
+           
             const ilUygun = (secilenIl === "" || kartIl === secilenIl);
             const ilceUygun = (secilenIlce === "" || kartIlce === secilenIlce);
             const filmUygun = (secilenFilm === "" || kartFilm === secilenFilm);
@@ -54,7 +54,7 @@ if (sinemaFiltreleBtn) {
             }
         });
 
-        // Eğer hiçbir kart eşleşmediyse kullanıcıya bilgi mesajı göster
+        
         if (gorunenKartSayisi === 0) {
             sonucBulunamadi.style.display = "block";
         } else {
