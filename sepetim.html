@@ -23,33 +23,13 @@
     <section class="sepet-alani">
         <h2>Bilet Sepetim</h2>
         
-        <div class="sepet-icerik">
-            
-            <p class="bos-sepet-mesaji" style="display: none;">Sepetinizde henüz bilet bulunmuyor.</p>
-
-            
-            <div class="sepet-ogesi">
-                <div class="bilet-detay">
-                    <h3>Korku Kapanı</h3>
-                    <p>Büyülü Fener Sineması - Kızılay | 18:15 Seansı</p>
-                    <p>Bilet Türü: Tam (120 ₺)</p>
-                </div>
-                
-                <div class="bilet-islem">
-                    
-                    <div class="adet-kontrol">
-                        <label>Adet:</label>
-                        <input type="number" value="1" min="1" max="10">
-                    </div>
-                    
-                    <button class="sil-btn">Sil</button>
-                </div>
-            </div>
+        <div class="sepet-icerik" id="sepet-listesi">
+            <p class="bos-sepet-mesaji" id="bos-sepet-mesaji">Sepetinizde henüz bilet bulunmuyor.</p>
         </div>
 
         <div class="sepet-ozeti">
-            <h3>Toplam Tutar: <span id="toplam-fiyat">120 ₺</span></h3>
-            <button class="satin-al-btn">Biletleri Onayla</button>
+            <h3>Toplam Tutar: <span id="toplam-fiyat">0 ₺</span></h3>
+            <button class="satin-al-btn" id="bilet-onayla-btn">Biletleri Onayla</button>
         </div>
     </section>
 </main>

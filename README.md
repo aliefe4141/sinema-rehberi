@@ -58,3 +58,18 @@ Harici script.js dosyası oluşturularak HTML sayfalarının alt kısmına bağl
 filmler.html: Film kartlarına tanımlanan data-tur nitelikleri üzerinden tür bazlı (Korku, Romantik, Aksiyon) anlık DOM filtrelemesi kodlandı.
 
 sinemalar.html: İl, ilçe ve film seçimlerine göre çoklu kriterle çalışan (data-il, data-ilce, data-film) seans filtreleme sistemi ve eşleşme olmadığında kullanıcıyı bilgilendiren uyarı mesajı eklendi.
+
+6. Hafta: JavaScript ile Form Doğrulama (Validation)
+ filmler.html ve script.js:** Kullanıcı yorum ve değerlendirme formu için submit olayı yakalanarak event.preventDefault() ile sayfa yenilenmesi engellendi.
+ Zorunlu alanların boş bırakılmaması, ad-soyad bilgisinin en az 3 karakter olması, e-posta adresinin `@` ve `.` karakterlerini içermesi ve yorum metninin en az 10 karakter uzunluğunda olması şartları JavaScript ile denetlendi.
+ Doğrulama sonucuna göre kullanıcıyı bilgilendiren dinamik hata (kırmızı) ve onay (yeşil) uyarı kutuları (`mesajGoster`) kodlandı; başarılı gönderim sonrasında form alanlarının otomatik sıfırlanması sağlandı[cite: 1].
+
+7. hafta: localStorage entegrasyonu ve sepete bilet ekleme/listeleme (CRUD) eklendi.
+
+sinemalar.html sayfasındaki seans saatlerine tıklanabilirlik ve data- nitelikleri eklendi.
+
+Seçilen film, sinema, seans saati ve bilet fiyatı bilgilerinin localStorage (sinemaSepeti) üzerinde JSON formatında saklanması sağlandı.
+
+Aynı seansın tekrar seçilmesi durumunda bilet adedinin otomatik artırılması kodlandı.
+
+sepetim.html sayfasında kayıtlı biletlerin dinamik olarak listelenmesi ve toplam tutarın hesaplanması sağlandı.

@@ -117,3 +117,90 @@ function mesajGoster(metin, tip) {
         formMesaj.style.border = "1px solid #27ae60";
     }
 }
+
+
+
+const seansKutulari = document.querySelectorAll(".seans-saatleri span");
+
+if (seansKutulari.length > 0) {
+    seansKutulari.forEach(function (kutu) {
+        kutu.style.cursor = "pointer";
+        kutu.title = "Sepete eklemek için tıklayın";
+
+        kutu.addEventListener("click", function () {
+            const sinemaKarti = kutu.closest(".sinema-karti");
+            const filmAdi = sinemaKarti.getAttribute("data-film-adi");
+            const sinemaAdi = sinemaKarti.getAttribute("data-sinema-adi");
+            const fiyat = Number(sinemaKarti.getAttribute("data-fiyat"));
+            const seansSaati = kutu.textContent.trim();
+
+            let sepet = JSON.parse(localStorage.getItem("sinemaSepeti")) || [];
+
+            const mevcutBilet = sepet.find(function (item) {
+                return item.filmAdi === filmAdi && item.sinemaAdi === sinemaAdi && item.seansSaati === seansSaati;
+            });
+
+            if (mevcutBilet) {
+                mevcutBilet.adet += 1;
+            } else {
+                const yeniBilet = {
+                    id: Date.now(),
+                    filmAdi: filmAdi,
+                    sinemaAdi: sinemaAdi,
+                    seansSaati: seansSaati,
+                    fiyat: fiyat,
+                    adet: 1
+                };
+                sepet.push(yeniBilet);
+            }
+
+            localStorage.setItem("sinemaSepeti", JSON.stringify(sepet));
+            alert(filmAdi + " (" + seansSaati + " seansı) sepetinize eklendi!");
+        });
+    });
+}
+
+const sepetListesi = document.getElementById("sepet-listesi");
+const toplamFiyatAlani = document.getElementById("toplam-fiyat");
+
+if (sepetListesi) {
+    sepetiListele();
+}
+
+function sepetiListele() {
+    const sepet = JSON.parse(localStorage.getItem("sinemaSepeti")) || [];
+    let genelToplam = 0;
+
+    if (sepet.length === 0) {
+        sepetListesi.innerHTML = '<p class="bos-sepet-mesaji">Sepetinizde henüz bilet bulunmuyor.</p>';
+        toplamFiyatAlani.textContent = "0 ₺";
+        return;
+    }
+
+    sepetListesi.innerHTML = "";
+
+    sepet.forEach(function (bilet) {
+        const satirToplami = bilet.fiyat * bilet.adet;
+        genelToplam += satirToplami;
+
+        const biletKarti = document.createElement("div");
+        biletKarti.className = "sepet-ogesi";
+        biletKarti.innerHTML =
+            '<div class="bilet-detay">' +
+                '<h3>' + bilet.filmAdi + '</h3>' +
+                '<p>' + bilet.sinemaAdi + ' | ' + bilet.seansSaati + ' Seansı</p>' +
+                '<p>Birim Fiyat: ' + bilet.fiyat + ' ₺</p>' +
+            '</div>' +
+            '<div class="bilet-islem">' +
+                '<div class="adet-kontrol">' +
+                    '<label>Adet:</label>' +
+                    '<input type="number" class="adet-input" data-id="' + bilet.id + '" value="' + bilet.adet + '" min="1" max="10">' +
+                '</div>' +
+                '<button class="sil-btn" data-id="' + bilet.id + '">Sil</button>' +
+            '</div>';
+
+        sepetListesi.appendChild(biletKarti);
+    });
+
+    toplamFiyatAlani.textContent = genelToplam + " ₺";
+}
